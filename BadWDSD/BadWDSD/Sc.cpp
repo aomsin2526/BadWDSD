@@ -90,7 +90,10 @@ void Sc_RxFn()
                 shutdownSuccess = true;
 
             if (shutdownSuccess)
+            {
                 scContext.shutdownSuccess = true;
+                scContext.lastScTxTimeInMs = get_time_in_ms();
+            }
 
             bool bringupSuccess = false;
 
@@ -128,7 +131,7 @@ void Sc_RxFn()
 
         bool reset = false;
 
-        if ((get_time_in_ms() - scContext.lastScTxTimeInMs) > 15000)
+        if ((get_time_in_ms() - scContext.lastScTxTimeInMs) > 5000)
         {
 #if SC_IS_SW
             if (strstr(scContext.rxBuf, "OK 00000000:3A"))

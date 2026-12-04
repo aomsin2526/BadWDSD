@@ -309,6 +309,7 @@ struct ScContext_s
     struct Sc_SendCommandContext_s* sendCommandCtx;
 
     uint64_t lastScTxTimeInMs;
+    bool autoReset;
 };
 
 extern recursive_mutex_t scMutex;
@@ -348,6 +349,22 @@ extern void Sc_ClearBringupSuccess();
 
 extern bool Sc_GetNeedReboot();
 extern void Sc_ClearNeedReboot();
+
+extern void Sc_SetAutoReset(bool val);
+
+class ScAutoResetHolder
+{
+public:
+    ScAutoResetHolder()
+    {
+        Sc_SetAutoReset(false);
+    };
+
+    ~ScAutoResetHolder()
+    {
+        Sc_SetAutoReset(true);
+    };
+};
 
 extern bool Sc_IsGlitchMode();
 

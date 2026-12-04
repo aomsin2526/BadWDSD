@@ -66,7 +66,7 @@ void SwitchToDebugUart()
 void Watchdog()
 {
     uint64_t t1 = get_time_in_ms();
-
+    
     while (!Sc_GetSuccess())
     {
         uint64_t t2 = get_time_in_ms();
@@ -77,8 +77,6 @@ void Watchdog()
             Sc_Puts("shutdown");
 
             {
-                ScAutoResetHolder scAutoResetHolder;
-
                 uint64_t st1 = get_time_in_ms();
 
                 while (!Sc_GetShutdownSuccess())

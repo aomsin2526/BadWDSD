@@ -128,7 +128,7 @@ void Sc_RxFn()
 
         bool reset = false;
 
-        if (scContext.autoReset && ((get_time_in_ms() - scContext.lastScTxTimeInMs) > 5000))
+        if ((get_time_in_ms() - scContext.lastScTxTimeInMs) > 15000)
         {
 #if SC_IS_SW
             if (strstr(scContext.rxBuf, "OK 00000000:3A"))
@@ -268,8 +268,6 @@ void Sc_Init()
     scContext.sendCommandCtx = NULL;
 
     scContext.lastScTxTimeInMs = 0;
-
-    scContext.autoReset = true;
 
     Uart_Init(scContext.uartId, SC_UART_BAUD, true, SC_UART_RX_PIN_ID, true, SC_UART_TX_PIN_ID);
 
@@ -691,11 +689,6 @@ bool Sc_GetNeedReboot()
 void Sc_ClearNeedReboot()
 {
     scContext.needReboot = false;
-}
-
-void Sc_SetAutoReset(bool val)
-{
-    scContext.autoReset = val;
 }
 
 bool Sc_IsGlitchMode()

@@ -38,6 +38,19 @@ FUNC_DEF uint64_t FindHvcallTable()
 
 #endif
 
+FUNC_DEF void CheckGuestOSAddr(uint64_t addr)
+{
+    real_puts("guestOSAddr = ");
+    real_print_hex(addr);
+    real_puts("\n");
+
+    if (addr != 0x8000000)
+    {
+        real_puts("bad! rebooting...\n");
+        sc_soft_restart();
+    }
+}
+
 FUNC_DEF void Stage3()
 {
     struct Stagex_Context_s *ctx = GetStagexContext();
@@ -488,12 +501,14 @@ FUNC_DEF void Stage3_AuthLv2(uint64_t laid)
         if (!FindLv2(&lv2AreaAddrRa))
         {
             lv1_puts("lv2 area not found!\n");
-            return;
+            dead_beep();
         }
 
         lv1_puts("lv2AreaAddrRa = ");
         lv1_print_hex(lv2AreaAddrRa);
         lv1_puts("\n");
+
+        CheckGuestOSAddr(lv2AreaAddrRa);
 
         ApplyLv2Diff(lv2AreaAddrRa, 1, 0);
 

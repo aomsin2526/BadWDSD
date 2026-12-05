@@ -157,6 +157,8 @@ FUNC_DEF void Stage4()
         dead_beep();
     }
 
+    CheckGuestOSAddr(loadme_addr);
+
     *((uint64_t *)loadme_addr) = 0;
 
     uint64_t srcAddr = 0xC000000;

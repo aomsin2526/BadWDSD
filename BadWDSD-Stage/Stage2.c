@@ -601,6 +601,9 @@ FUNC_DEF void Stage2()
         }
     }
 
+    // stagex marker
+    *((uint64_t*)0x240) = 0x99887766ddccbbaa;
+
     if (isqCFW || isqCFW_jig)
         sc_led_static_yellow();
     else
